@@ -1,0 +1,8 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+PYTHONUNBUFFERED=1
+
+# Run data fetch every hour at minute 0
+0 * * * * cd /app && /usr/local/bin/python /app/fetch_stock_data.py >> /var/log/cron.log 2>&1
+
+# IMPORTANT: Empty line at end
